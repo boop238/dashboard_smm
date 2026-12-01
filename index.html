@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Факторы вовлечённости в молодёжных SMM</title>
+<style>
+  :root {
+    --indigo: #3B2A8C;
+    --violet: #7B5CF0;
+    --lilac: #EEEAFB;
+    --amber: #F5A623;
+    --ink: #1E1B3A;
+    --grey: #6B6880;
+    --line: #E4E1F2;
+    --bg: #F7F6FC;
+    --card: #FFFFFF;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --lilac: #2A2450;
+      --ink: #F1EFFA;
+      --grey: #A9A4C4;
+      --line: #35305A;
+      --bg: #15132A;
+      --card: #1E1B38;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  header.hero {
+    background: var(--indigo);
+    color: #fff;
+    padding: 64px 0 56px;
+  }
+  .eyebrow { color: #C9C2F2; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); margin: 0 0 14px; line-height: 1.15; }
+  .lead { font-size: 18px; color: #E6E2FA; max-width: 640px; margin: 0; }
+  nav {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    background: var(--card); border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; gap: 22px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; }
+  nav a { color: var(--grey); text-decoration: none; font-size: 15px; white-space: nowrap; }
+  nav a:hover { color: var(--indigo); }
+
+  section { padding: 48px 0 8px; }
+  h2 { font-size: 26px; margin: 0 0 8px; }
+  .sub { color: var(--grey); margin: 0 0 24px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-top: -36px; }
+  .kpi {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px; box-shadow: 0 6px 18px rgba(30,27,58,.08);
+  }
+  .kpi b { display: block; font-size: 38px; color: var(--violet); line-height: 1.1; }
+  .kpi span { color: var(--grey); font-size: 15px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .bars { display: grid; gap: 12px; }
+  .bar-row { display: grid; grid-template-columns: 1fr; gap: 4px; }
+  .bar-label { font-size: 15px; display: flex; justify-content: space-between; gap: 10px; }
+  .bar-label small { color: var(--grey); white-space: nowrap; }
+  .bar-track { height: 14px; background: var(--lilac); border-radius: 8px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 8px; background: var(--violet); transition: width .6s ease; }
+  .bar-fill.top { background: var(--indigo); }
+  .bar-fill.low { background: var(--amber); }
+  .note { font-size: 14px; color: var(--grey); margin-top: 14px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--grey); font-weight: normal; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.best td { color: var(--indigo); font-weight: bold; }
+  .tag { display: inline-block; font-size: 12px; background: #FFF1D6; color: #8A5A00; border-radius: 6px; padding: 2px 7px; margin-left: 6px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag { background: #4A3A16; color: #FFD78A; } }
+
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .metric h3 { margin: 0 0 6px; font-size: 18px; color: var(--indigo); }
+  .metric p { margin: 0; font-size: 15px; color: var(--ink); }
+  .formula { margin-top: 10px; font-size: 14px; background: var(--lilac); border-radius: 8px; padding: 8px 10px; color: var(--ink); }
+
+  .recs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .rec { border-top: 4px solid var(--violet); }
+  .rec:nth-child(2) { border-top-color: var(--amber); }
+  .rec:nth-child(3) { border-top-color: #2BB39A; }
+  .rec h3 { margin: 0 0 8px; font-size: 18px; }
+  .rec p { margin: 0; font-size: 15px; color: var(--grey); }
+  .rec strong { color: var(--ink); }
+
+  .warn { background: #FFF6E5; border: 1px solid var(--amber); border-radius: 14px; padding: 20px 24px; color: #5C3D00; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .warn { background: #2E2410; color: #FFE2A8; } }
+  .warn ul { margin: 8px 0 0; padding-left: 20px; }
+  .warn li { margin-bottom: 4px; }
+
+  footer { text-align: center; color: var(--grey); font-size: 14px; padding: 48px 0 40px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Научно-исследовательский трек · ПИШ НовГУ</p>
+    <h1>Факторы вовлечённости<br>в молодёжных SMM</h1>
+    <p class="lead">Какие типы публикаций собирают больше всего реакций у студенческих сообществ НовГУ.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#kpi">Главное</a>
+    <a href="#communities">Сообщества</a>
+    <a href="#types">Типы контента</a>
+    <a href="#metrics">Метрики</a>
+    <a href="#advice">Советы</a>
+    <a href="#limits">Ограничения</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="kpis" id="kpi">
+    <div class="kpi"><b>80</b><span>публикаций проанализировано</span></div>
+    <div class="kpi"><b>5</b><span>сообществ НовГУ во «ВКонтакте»</span></div>
+    <div class="kpi"><b>76,6</b><span>средний engagement по сообществам</span></div>
+    <div class="kpi"><b>170</b><span>максимум у поздравлений</span></div>
+  </div>
+
+  <section id="communities">
+    <h2>Сообщества</h2>
+    <p class="sub">Средний engagement: сколько лайков, комментариев и репостов в среднем получает пост.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="bars" id="communityBars"></div>
+        <p class="note">Сообщество «Культура и творчество» получает в 6,4 раза больше взаимодействий, чем «Студсовет ПТИ».</p>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>Сообщество</th><th class="num">Постов</th><th class="num">Engagement</th></tr></thead>
+          <tbody id="communityTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="types">
+    <h2>Типы контента</h2>
+    <p class="sub">Какие форматы публикаций вызывают наибольший отклик.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="bars" id="typeBars"></div>
+        <p class="note">Оранжевым выделены группы с малым числом постов (до 5): их среднее легко искажает один удачный пост.</p>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>Тип</th><th class="num">Постов</th><th class="num">Engagement</th></tr></thead>
+          <tbody id="typeTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="metrics">
+    <h2>Метрики простыми словами</h2>
+    <p class="sub">Что мы считали и что это значит.</p>
+    <div class="metrics">
+      <div class="card metric">
+        <h3>Engagement</h3>
+        <p>Общее число реакций на пост: лайки, комментарии и репосты.</p>
+        <div class="formula">лайки + комментарии + репосты</div>
+      </div>
+      <div class="card metric">
+        <h3>Тип контента</h3>
+        <p>Категория поста: поздравление, видео, новость, анонс, полезный материал или реклама. Каждый пост относится к одной категории.</p>
+      </div>
+      <div class="card metric">
+        <h3>Средневзвешенное</h3>
+        <p>Среднее по всем постам с учётом их количества в группе. Нужно, чтобы большие группы не терялись среди маленьких.</p>
+      </div>
+      <div class="card metric">
+        <h3>ER (коэффициент вовлечённости)</h3>
+        <p>Доля аудитории, которая отреагировала на пост. Посчитать пока нельзя: нет данных об охвате и подписчиках.</p>
+        <div class="formula">ER = взаимодействия ÷ охват × 100%</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="advice">
+    <h2>Что с этим делать</h2>
+    <p class="sub">Выбирайте формат под цель публикации, а не по привычке.</p>
+    <div class="recs">
+      <div class="card rec">
+        <h3>Хотим обсуждение</h3>
+        <p>Смотрим на <strong>комментарии</strong>. Подойдут вопросы, опросы и конкурсы.</p>
+      </div>
+      <div class="card rec">
+        <h3>Хотим распространить</h3>
+        <p>Смотрим на <strong>репосты и охват</strong>. Подойдут новости и важные объявления.</p>
+      </div>
+      <div class="card rec">
+        <h3>Хотим позвать на мероприятие</h3>
+        <p>Смотрим на <strong>переходы и посещаемость</strong>. Подойдут анонсы, афиши и регистрация.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="warn">
+      <strong>Важно помнить</strong>
+      <ul>
+        <li>Выборка небольшая: 5 сообществ одного вуза, 80 постов.</li>
+        <li>Engagement не учитывает размер аудитории, поэтому прямые сравнения групп условны.</li>
+        <li>Статистические тесты ещё не проведены. Различия описательные, причинность не доказана.</li>
+        <li>По типам контента в расчётах 73 наблюдения, а постов 80. Сверка в работе.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Факторы вовлечённости в молодёжных SMM · Данные: публичные сообщества НовГУ во «ВКонтакте»</footer>
+</div>
+
+<script>
+  const communities = [
+    { name: 'Культура и творчество НовГУ', n: 16, v: 145.8 },
+    { name: 'Гуманитарный институт НовГУ', n: 13, v: 89.9 },
+    { name: 'НовГУ (официальное)', n: 29, v: 68.6 },
+    { name: 'Студсовет ИЭ НовГУ', n: 13, v: 33.1 },
+    { name: 'Студсовет ПТИ НовГУ', n: 9, v: 22.8 }
+  ];
+  const types = [
+    { name: 'Поздравления', n: 5, v: 170.0 },
+    { name: 'Видео', n: 6, v: 97.8 },
+    { name: 'Новости / отчёты', n: 14, v: 80.4 },
+    { name: 'Научный / экспертный', n: 9, v: 79.2 },
+    { name: 'Анонсы / афиши', n: 30, v: 73.5 },
+    { name: 'Полезный / дайджест', n: 6, v: 40.5 },
+    { name: 'Партнёрский / реклама', n: 3, v: 24.3 }
+  ];
+
+  function fmt(x) { return x.toFixed(1).replace('.', ','); }
+
+  function renderBars(id, data, maxN) {
+    const el = document.getElementById(id);
+    const max = Math.max(...data.map(d => d.v));
+    el.innerHTML = data.map((d, i) => {
+      const cls = i === 0 ? 'top' : (d.n <= 5 ? 'low' : '');
+      return `<div class="bar-row">
+        <div class="bar-label"><span>${d.name}</span><small>${fmt(d.v)}</small></div>
+        <div class="bar-track"><div class="bar-fill ${cls}" style="width:0%" data-w="${(d.v / max * 100).toFixed(1)}"></div></div>
+      </div>`;
+    }).join('');
+    requestAnimationFrame(() => setTimeout(() => {
+      el.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.w + '%');
+    }, 80));
+  }
+
+  function renderTable(id, data) {
+    document.getElementById(id).innerHTML = data.map((d, i) =>
+      `<tr class="${i === 0 ? 'best' : ''}">
+        <td>${d.name}${d.n <= 5 ? '<span class="tag">мало данных</span>' : ''}</td>
+        <td class="num">${d.n}</td>
+        <td class="num">${fmt(d.v)}</td>
+      </tr>`).join('');
+  }
+
+  renderBars('communityBars', communities);
+  renderTable('communityTable', communities);
+  renderBars('typeBars', types);
+  renderTable('typeTable', types);
+</script>
+</body>
+</html>
